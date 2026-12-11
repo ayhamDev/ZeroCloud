@@ -13,7 +13,13 @@ test('dropdowns animate both directions and reverse interrupted exits without a 
     // Freeze the sampled frame in the same task that starts its animation.
     element.querySelector<HTMLElement>('summary')?.click();
     const panel = element.querySelector<HTMLElement>('.flyout');
-    const animation = panel?.getAnimations()[0];
+    const animation = panel
+      ?.getAnimations()
+      .find((candidate) =>
+        (candidate.effect as KeyframeEffect)
+          .getKeyframes()
+          .some((frame) => frame.opacity !== undefined),
+      );
     if (!panel) throw new Error('Missing dropdown');
     if (!animation) throw new Error('Missing dropdown entrance');
     animation.pause();
@@ -31,7 +37,13 @@ test('dropdowns animate both directions and reverse interrupted exits without a 
     // Begin and freeze the exit in one task, before a busy runner can let it finish.
     element.querySelector<HTMLElement>('summary')?.click();
     const panel = element.querySelector<HTMLElement>('.flyout');
-    const animation = panel?.getAnimations()[0];
+    const animation = panel
+      ?.getAnimations()
+      .find((candidate) =>
+        (candidate.effect as KeyframeEffect)
+          .getKeyframes()
+          .some((frame) => frame.opacity !== undefined),
+      );
     if (!panel || !animation) throw new Error('Missing dropdown exit');
     animation.pause();
     animation.currentTime = 110;
